@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>котики какают</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            font-family: Arial, sans-serif;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 105, 180, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 105, 180, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #ff69b4;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #ffb6c1;
+            font-size: 1.2em;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-pink {
+            background: #ff69b4;
+            color: white;
+        }
+
+        .btn-pink:hover {
+            background: #ff1493;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ff69b4;
+            color: #ff69b4;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 105, 180, 0.1);
+        }
+
+        .link-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .link-box input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ff69b4;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 14px;
+            min-width: 200px;
+        }
+
+        .link-box button {
+            padding: 10px 20px;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .link-box button:hover {
+            background: #ff1493;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #ff69b4;
+            border-color: #ff69b4;
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 105, 180, 0.3);
+        }
+
+        .search-box {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .search-box input {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 16px;
+        }
+
+        .mods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .mod-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .mod-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff69b4;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+        }
+
+        .mod-card h3 {
+            color: #ff69b4;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .mod-card p {
+            color: #ccc;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            background: rgba(255, 105, 180, 0.2);
+            border-radius: 15px;
+            font-size: 0.8em;
+            color: #ffb6c1;
+        }
+
+        .download-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background: #ff69b4;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .download-btn:hover {
+            background: #ff1493;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: #1a1a2e;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid #ff69b4;
+        }
+
+        .modal-content h2 {
+            color: #ff69b4;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ffb6c1;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .file-upload {
+            border: 2px dashed #ff69b4;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 15px 0;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            background: rgba(255, 105, 180, 0.1);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            margin-top: 40px;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <div class="header">
+            <h1>🐱 котики какают 💩</h1>
+            <p>Моды для DDNet - делись с друзьями!</p>
+            
+            <!-- Ссылка для друзей -->
+            <div class="link-box">
+                <input type="text" id="shareLink" readonly>
+                <button onclick="copyLink()">📋 Копировать ссылку</button>
+            </div>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="buttons">
+            <button class="btn btn-outline" onclick="shareSite()">📤 Поделиться</button>
+            <button class="btn btn-pink" onclick="openAddModal()">➕ Добавить мод</button>
+        </div>
+
+        <!-- Фильтры -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterMods('all', this)">Все</button>
+            <button class="filter-btn" onclick="filterMods('gameplay', this)">🎮 Геймплей</button>
+            <button class="filter-btn" onclick="filterMods('visual', this)">🎨 Визуал</button>
+            <button class="filter-btn" onclick="filterMods('utility', this)">🔧 Утилиты</button>
+            <button class="filter-btn" onclick="filterMods('map', this)">🗺️ Карты</button>
+        </div>
+
+        <!-- Поиск -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Поиск модов..." oninput="renderMods()">
+        </div>
+
+        <!-- Сетка модов -->
+        <div class="mods-grid" id="modsGrid"></div>
+
+        <footer>
+            <p>🐱 котики какают © 2026 | Сделано с любовью к DDNet</p>
+        </footer>
+    </div>
+
+    <!-- Модальное окно добавления -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <h2>🐱 Добавить новый мод</h2>
+            <form id="addModForm">
+                <div class="form-group">
+                    <label>Название мода:</label>
+                    <input type="text" id="modName" required>
+                </div>
+                <div class="form-group">
+                    <label>Тип мода:</label>
+                    <select id="modType" required>
+                        <option value="">Выберите тип...</option>
+                        <option value="gameplay">Геймплей</option>
+                        <option value="visual">Визуал</option>
+                        <option value="utility">Утилиты</option>
+                        <option value="map">Карта</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Описание:</label>
+                    <textarea id="modDesc" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Теги (через запятую):</label>
+                    <input type="text" id="modTags" placeholder="ddrace, physics, fun">
+                </div>
+                
+                <div class="file-upload" onclick="document.getElementById('modFile').click()">
+                    <input type="file" id="modFile" style="display:none" accept=".mp3,.rar,.zip" onchange="handleFileSelect(this)">
+                    <p id="fileUploadText">📁 Нажмите чтобы загрузить файл</p>
+                    <small>MP3, RAR, ZIP</small>
+                    <div id="fileInfo" style="display:none;">
+                        <p id="fileName"></p>
+                        <button type="button" onclick="removeFile(event)" style="background:red; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer; margin-top:5px;">Удалить файл</button>
+                    </div>
+                </div>
+                
+                <p style="text-align:center; color:#999; margin:10px 0;">— или —</p>
+                
+                <div class="form-group">
+                    <label>Ссылка на скачивание:</label>
+                    <input type="url" id="modDownload" placeholder="https://example.com/mod.rar">
+                </div>
+                
+                <div class="modal-buttons">
+                    <button type="button" class="btn btn-outline" onclick="closeAddModal()">Отмена</button>
+                    <button type="submit" class="btn btn-pink">💾 Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Устанавливаем текущий URL
+        document.getElementById('shareLink').value = window.location.href;
+
+        // Хранилище данных
+        const STORAGE_KEY = 'kotiki_mods';
+        
+        // Начальные данные
+        function getDefaultMods() {
+            return [
+                {
+                    id: '1',
+                    name: 'DDNet++ Physics',
+                    type: 'gameplay',
+                    description: 'Улучшенная физика для DDNet с плавными движениями',
+                    tags: ['physics', 'ddrace', 'movement'],
+                    download: 'https://example.com/ddnet-plus',
+                    fileData: null,
+                    fileName: null,
+                    date: '2026-04-10'
+                },
+                {
+                    id: '2',
+                    name: 'Neon Visual Pack',
+                    type: 'visual',
+                    description: 'Неоновые скины и эффекты для игры',
+                    tags: ['neon', 'skins', 'visual'],
+                    download: 'https://example.com/neon-pack',
+                    fileData: null,
+                    fileName: null,
+                    date: '2026-06-20'
+                }
+            ];
+        }
+
+        // Загрузка данных
+        let mods = [];
+        try {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            mods = stored ? JSON.parse(stored) : getDefaultMods();
+        } catch (e) {
+            mods = getDefaultMods();
+        }
+
+        let currentFilter = 'all';
+        let selectedFile = null;
+
+        // Сохранение
+        function saveMods() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(mods));
+            } catch (e) {
+                alert('Ошибка сохранения! Возможно файл слишком большой.');
+            }
+        }
+
+        // Копирование ссылки
+        function copyLink() {
+            const link = document.getElementById('shareLink');
+            link.select();
+            document.execCommand('copy');
+            showNotification('✅ Ссылка скопирована! Отправь друзьям!');
+        }
+
+        // Поделиться
+        function shareSite() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'котики какают',
+                    text: 'Моды для DDNet - заходи!',
+                    url: window.location.href
+                }).catch(() => {});
+            } else {
+                copyLink();
+            }
+        }
+
+        // Уведомление
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.textContent = message;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+
+        // Рендер модов
+        function renderMods() {
+            const grid = document.getElementById('modsGrid');
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            
+            let filtered = mods.filter(mod => {
+                if (currentFilter !== 'all' && mod.type !== currentFilter) return false;
+                if (search) {
+                    return mod.name.toLowerCase().includes(search) ||
+                           mod.description.toLowerCase().includes(search) ||
+                           mod.tags.some(t => t.toLowerCase().includes(search));
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><p>😿 Моды не найдены</p><p>котики грустят...</p></div>';
+                return;
+            }
+
+            const types = {
+                gameplay: '🎮 Геймплей',
+                visual: '🎨 Визуал',
+                utility: '🔧 Утилита',
+                map: '🗺️ Карта'
+            };
+
+            grid.innerHTML = filtered.map(mod => `
+                <div class="mod-card">
+                    <h3>🐱 ${mod.name}</h3>
+                    <p>${mod.description}</p>
+                    <div class="tags">
+                        ${mod.tags.map(t => `<span class="tag">#${t}</span>`).join('')}
+                    </div>
+                    <small style="color:#999;">📅 ${mod.date} | ${types[mod.type] || mod.type}</small>
+                    ${mod.fileData ? `
+                        <button class="download-btn" onclick="downloadMod('${mod.id}')" style="margin-top:10px;">
+                            💩 Скачать ${mod.fileName || 'файл'}
+                        </button>
+                    ` : `
+                        <a href="${mod.download}" class="download-btn" target="_blank" style="margin-top:10px; display:block;">
+                            💩 Скачать
+                        </a>
+                    `}
+                </div>
+            `).join('');
+        }
+
+        // Скачивание файла
+        function downloadMod(id) {
+            const mod = mods.find(m => m.id === id);
+            if (!mod || !mod.fileData) return;
+            
+            try {
+                const bytes = Uint8Array.from(atob(mod.fileData), c => c.charCodeAt(0));
+                const blob = new Blob([bytes]);
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = mod.fileName || 'mod-file';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } catch (e) {
+                alert('Ошибка при скачивании файла');
+            }
+        }
+
+        // Фильтрация
+        function filterMods(type, btn) {
+            currentFilter = type;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderMods();
+        }
+
+        // Работа с файлами
+        function handleFileSelect(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            const ext = '.' + file.name.split('.').pop().toLowerCase();
+            if (!['.mp3', '.rar', '.zip'].includes(ext)) {
+                alert('Только MP3, RAR, ZIP файлы!');
+                input.value = '';
+                return;
+            }
+            
+            if (file.size > 50 * 1024 * 1024) {
+                alert('Файл слишком большой! Максимум 50MB');
+                input.value = '';
+                return;
+            }
+            
+            selectedFile = file;
+            document.getElementById('fileUploadText').style.display = 'none';
+            document.getElementById('fileInfo').style.display = 'block';
+            document.getElementById('fileName').textContent = `📁 ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+        }
+
+        function removeFile(e) {
+            e.stopPropagation();
+            selectedFile = null;
+            document.getElementById('modFile').value = '';
+            document.getElementById('fileUploadText').style.display = 'block';
+            document.getElementById('fileInfo').style.display = 'none';
+        }
+
+        // Модальное окно
+        function openAddModal() {
+            document.getElementById('addModal').style.display = 'block';
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').style.display = 'none';
+            document.getElementById('addModForm').reset();
+            selectedFile = null;
+            document.getElementById('fileUploadText').style.display = 'block';
+            document.getElementById('fileInfo').style.display = 'none';
+        }
+
+        // Добавление мода
+        document.getElementById('addModForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('modName').value.trim();
+            const type = document.getElementById('modType').value;
+            const desc = document.getElementById('modDesc').value.trim();
+            const tags = document.getElementById('modTags').value.split(',')
+                .map(t => t.trim())
+                .filter(t => t.length > 0);
+            const download = document.getElementById('modDownload').value.trim();
+            
+            if (!name || !type || !desc) {
+                alert('Заполните все обязательные поля!');
+                return;
+            }
+            
+            if (!selectedFile && !download) {
+                alert('Загрузите файл или укажите ссылку!');
+                return;
+            }
+            
+            let fileData = null;
+            let fileName = null;
+            
+            if (selectedFile) {
+                try {
+                    fileData = await new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve(reader.result.split(',')[1]);
+                        reader.onerror = reject;
+                        reader.readAsDataURL(selectedFile);
+                    });
+                    fileName = selectedFile.name;
+                } catch (error) {
+                    alert('Ошибка при чтении файла');
+                    return;
+                }
+            }
+            
+            mods.push({
+                id: Date.now().toString(),
+                name,
+                type,
+                description: desc,
+                tags,
+                download: selectedFile ? null : download,
+                fileName,
+                fileData,
+                date: new Date().toISOString().split('T')[0]
+            });
+            
+            saveMods();
+            renderMods();
+            closeAddModal();
+            showNotification('🐱💩 Мод добавлен! Котики довольны!');
+        });
+
+        // Закрытие модального окна по клику вне
+        document.getElementById('addModal').addEventListener('click', function(e) {
+            if (e.target === this) closeAddModal();
+        });
+
+        // Инициализация
+        renderMods();
+    </script>
+</body>
+</html>
